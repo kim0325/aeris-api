@@ -16,7 +16,7 @@ class SpaceController extends Controller
 
             $ultimaMedicion = DB::table('mediciones')
                 ->where('espacio_id', $espacio->id)
-                ->orderByDesc('fecha_hora_registro')
+                ->orderByDesc('id')
                 ->first();
 
             $ultimoEstado = $ultimaMedicion
@@ -104,7 +104,7 @@ class SpaceController extends Controller
 
         $mediciones = DB::table('mediciones')
             ->where('espacio_id', $id)
-            ->orderByDesc('fecha_hora_registro')
+            ->orderByDesc('id')
             ->limit($limit)
             ->get()
             ->map(function ($m) {
